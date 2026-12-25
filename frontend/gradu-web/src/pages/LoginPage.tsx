@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { axiosInstance, setAccessToken } from "../lib/axios";
 import { setGuestMode } from "../lib/auth";
 import "../styles/auth.css";
+import ServiceNotice from "../components/ServiceNotice";
 
 const HANDONG_DOMAIN = "@handong.ac.kr";
 
@@ -60,6 +61,8 @@ export default function LoginPage() {
 
   return (
     <main className="auth">
+      <ServiceNotice />
+
       <div className="auth__layout">
         <img src="/gradu_text.png" alt="GRADU" className="auth__logo" />
 

@@ -4,6 +4,7 @@ import { useNavigate, Link, useLocation } from "react-router-dom";
 import { logoutApi } from "../lib/axios";
 import Footer from "./Footer";
 import { useOverlayUI } from "../ui/OverlayUIContext";
+import ServiceNotice from "./ServiceNotice";
 
 import "./AppShell.css";
 
@@ -87,7 +88,10 @@ export default function AppShell({ children }: { children: ReactNode }) {
       </header>
 
       <main className="appMain">
-        <div className="appContent">{children}</div>
+        <div className="appContent">
+          <ServiceNotice showBanner />
+          {children}
+        </div>
       </main>
       <Footer />
     </div>
