@@ -1,0 +1,547 @@
+
+/* ========================================
+   서비스 종료 공지 배너
+   ======================================== */
+
+.service-notice-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+
+  background: #fffbeb;
+  border: 1px solid #f5d78e;
+  border-radius: 12px;
+
+  color-scheme: light;
+}
+
+.service-notice-banner-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  color: #b7791f;
+}
+
+.service-notice-banner-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.service-notice-banner-text strong {
+  display: block;
+
+  color: #854d0e;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.service-notice-banner-text p {
+  margin: 3px 0 0;
+
+  color: #927044;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* 자세히 보기 버튼 */
+
+.service-notice-banner .service-notice-detail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 4px;
+
+  padding: 6px 0 6px 8px;
+
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+
+  color: #92400e;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.service-notice-banner .service-notice-detail:hover {
+  background: transparent;
+  color: #713f12;
+  text-decoration: underline;
+}
+
+
+/* ========================================
+   서비스 종료 안내 모달
+   ======================================== */
+
+.service-notice-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  padding: 24px;
+
+  background: rgba(15, 23, 42, 0.42);
+
+  animation: service-notice-fade-in 0.18s ease-out;
+}
+
+.service-notice-modal {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+
+  padding: 32px;
+  overflow-y: auto;
+
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  outline: none;
+
+  color: #111827;
+  color-scheme: light;
+
+  box-shadow: 0 16px 48px rgba(15, 23, 42, 0.16);
+
+  animation: service-notice-slide-in 0.2s ease-out;
+}
+
+.service-notice-modal *,
+.service-notice-banner * {
+  box-sizing: border-box;
+}
+
+
+/* ========================================
+   모달 헤더
+   ======================================== */
+
+.service-notice-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  margin-bottom: 20px;
+}
+
+.service-notice-modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  background: #eff6ff;
+  border-radius: 12px;
+  color: #2563eb;
+}
+
+.service-notice-modal .service-notice-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+
+  color: #9ca3af;
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.service-notice-modal .service-notice-close:hover {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+
+/* ========================================
+   제목 및 부제목
+   ======================================== */
+
+.service-notice-heading {
+  margin-bottom: 22px;
+}
+
+.service-notice-heading h2 {
+  margin: 0 0 8px;
+
+  color: #111827;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  line-height: 1.4;
+}
+
+.service-notice-heading p {
+  margin: 0;
+
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+
+/* ========================================
+   서비스 종료일 강조 영역
+   ======================================== */
+
+.service-notice-date {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  padding: 18px 20px;
+  margin-bottom: 24px;
+
+  background: #eff6ff;
+  border-radius: 12px;
+}
+
+.service-notice-date span {
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.service-notice-date strong {
+  color: #1d4ed8;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  line-height: 1.4;
+}
+
+
+/* ========================================
+   공지 본문
+   ======================================== */
+
+.service-notice-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  color: #4b5563;
+  font-size: 14px;
+  line-height: 1.8;
+  letter-spacing: -0.2px;
+
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.service-notice-body p {
+  margin: 0;
+}
+
+
+/* ========================================
+   문의 이메일 영역
+   ======================================== */
+
+.service-notice-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  padding: 16px 18px;
+  margin-top: 4px;
+
+  background: #f8fafc;
+  border: 1px solid #e8edf3;
+  border-radius: 10px;
+}
+
+.service-notice-contact-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #64748b;
+}
+
+.service-notice-contact-title strong {
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.service-notice-contact p {
+  margin: 0;
+
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.service-notice-contact .service-notice-email {
+  align-self: flex-start;
+
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: none;
+
+  overflow-wrap: anywhere;
+  word-break: normal;
+
+  transition: color 0.15s ease;
+}
+
+.service-notice-contact .service-notice-email:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+
+/* 서명 */
+
+.service-notice-body .service-notice-signature {
+  margin-top: 4px;
+
+  color: #374151;
+  font-weight: 600;
+  text-align: right;
+}
+
+
+/* ========================================
+   모달 하단 버튼
+   ======================================== */
+
+.service-notice-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding-top: 20px;
+  margin-top: 24px;
+
+  border-top: 1px solid #e5e7eb;
+}
+
+.service-notice-modal .service-notice-dismiss {
+  padding: 8px 0;
+
+  background: transparent;
+  border: none;
+
+  color: #6b7280;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.service-notice-modal .service-notice-dismiss:hover {
+  background: transparent;
+  color: #374151;
+  text-decoration: underline;
+}
+
+.service-notice-modal .service-notice-confirm {
+  min-width: 108px;
+  padding: 11px 24px;
+
+  background: #2563eb;
+  border: 1px solid #2563eb;
+  border-radius: 9px;
+
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.service-notice-modal .service-notice-confirm:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+
+/* ========================================
+   키보드 접근성
+   ======================================== */
+
+.service-notice-banner button:focus-visible,
+.service-notice-modal button:focus-visible,
+.service-notice-modal a:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+
+/* ========================================
+   애니메이션
+   ======================================== */
+
+@keyframes service-notice-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes service-notice-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-notice-overlay,
+  .service-notice-modal {
+    animation: none;
+  }
+}
+
+
+/* ========================================
+   모바일 반응형
+   ======================================== */
+
+@media (max-width: 480px) {
+  .service-notice-banner {
+    gap: 10px;
+    padding: 14px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+  }
+
+  .service-notice-banner-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .service-notice-banner-text strong {
+    font-size: 13px;
+  }
+
+  .service-notice-banner-text p {
+    font-size: 12px;
+    word-break: keep-all;
+  }
+
+  .service-notice-banner .service-notice-detail {
+    gap: 2px;
+    font-size: 12px;
+  }
+
+  .service-notice-detail svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .service-notice-overlay {
+    padding: 16px;
+  }
+
+  .service-notice-modal {
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+
+    padding: 22px;
+    border-radius: 16px;
+  }
+
+  .service-notice-heading h2 {
+    font-size: 21px;
+  }
+
+  .service-notice-heading p {
+    font-size: 13px;
+  }
+
+  .service-notice-date {
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  .service-notice-date strong {
+    font-size: 20px;
+  }
+
+  .service-notice-body {
+    font-size: 13px;
+    gap: 12px;
+  }
+
+  .service-notice-contact {
+    padding: 14px;
+  }
+
+  .service-notice-contact p,
+  .service-notice-contact .service-notice-email {
+    font-size: 12px;
+  }
+
+  .service-notice-footer {
+    padding-top: 16px;
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .service-notice-banner {
+    flex-wrap: wrap;
+  }
+
+  .service-notice-banner .service-notice-detail {
+    margin-left: auto;
+  }
+}
